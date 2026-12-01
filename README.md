@@ -85,7 +85,7 @@ This separation makes it easier to focus on specific aspects of the application 
 
 ### Continued development
 
-In future projects I intend to keep a close eye on my code structure and clarity. In particular a separation of MOD manipulations from the rest of the code seems a minimum for keeping the JavaScript clean.
+In future projects I intend to keep a close eye on my code structure and clarity. In particular a separation of DOM manipulations from the rest of the code seems a minimum for keeping the JavaScript clean.
 
 ### Useful resources
 

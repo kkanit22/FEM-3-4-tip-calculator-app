@@ -128,15 +128,18 @@ const getViewModel = (state) => {
 const updateDOM = (viewModel) => {
 	dom.billInput.value = viewModel.bill.value;
 	dom.billInput.classList.toggle('invalid', viewModel.bill.isInvalid);
+	dom.billInput.setAttribute('aria-invalid', viewModel.bill.isInvalid);
 	dom.billInput.classList.toggle('default', viewModel.bill.isDefault);
 
 	dom.peopleInput.value = viewModel.people.value;
 	dom.peopleInput.classList.toggle('invalid', viewModel.people.isInvalid);
+	dom.peopleInput.setAttribute('aria-invalid', viewModel.people.isInvalid);
 	dom.peopleInput.classList.toggle('default', viewModel.people.isDefault);
 
 	dom.customTipNumber.value = viewModel.customTip.value;
 	dom.customTipNumber.required = viewModel.customTip.isChecked;
 	dom.customTipNumber.classList.toggle('invalid', viewModel.customTip.isInvalid);
+	dom.customTipNumber.setAttribute('aria-invalid', viewModel.customTip.isInvalid);
 	dom.customTipRadio.checked = viewModel.customTip.isChecked;
 	dom.customTipDiv.dataset.display = viewModel.customTip.displayLabel;
 

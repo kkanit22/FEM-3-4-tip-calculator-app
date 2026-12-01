@@ -25,10 +25,10 @@
 			<div class="form-section">
 				<label for="bill-amount" class="input-label">Bill</label>
 				<div class="input-wrapper">
-					<span class="error-message" aria-live="polite" aria-describedby="number-error">Can't be zero</span>
+					<span class="error-message" id="bill-input-error" aria-live="polite">Can't be zero</span>
 					<img src="./images/icon-dollar.svg" alt="" />
-					<input type="number" id="bill-amount" name="bill_amount" class="bill-amount default" placeholder="0" min="0"
-						required>
+					<input type="number" id="bill-amount" name="bill_amount" class="bill-amount default"
+						aria-describedby="bill-input-error" aria-invalid="false" placeholder="0" min="0" required>
 				</div>
 			</div>
 			<div class="form-section">
@@ -69,14 +69,14 @@
 			<div class="form-section">
 				<label for="number-of-people" class="input-label">Number of People</label>
 				<div class="input-wrapper">
-					<span class="error-message" aria-live="polite" aria-describedby="number-error">Can't be zero</span>
+					<span class="error-message" id="people-input-error" aria-live="polite">Can't be zero</span>
 					<img src="./images/icon-person.svg" alt="">
 					<input type="number" id="number-of-people" name="number_of_people" class="number-of-people default"
-						placeholder="0" min="0" required>
+						aria-describedby="people-input-error" aria-invalid="false" placeholder="0" min="0" required>
 				</div>
 			</div>
 		</form>
-		<section class="results">
+		<section class="results" aria-live="polite">
 			<div class="calculated-results">
 				<div class="tip-amount result">
 					<div class="results-label">
