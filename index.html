@@ -32,26 +32,39 @@
 				</div>
 			</div>
 			<div class="form-section">
-				<div class="tip-percentage-options">
-					<label for="custom-tip" class="input-label">Select Tip %</label>
-					<div class="radio-array">
+				<fieldset class="tip-percentage-options">
+					<legend>Select Tip %</legend>
+					<div class="radio-wrapper">
 						<input type="radio" id="tip-percentage-5" name="tip_percentage" class="tip-percentage preset-tip-percentage"
 							value="5">
+						<label for="tip-percentage-5" class="tip-percentage-label">5%</label>
+					</div>
+					<div class="radio-wrapper">
 						<input type="radio" id="tip-percentage-10" name="tip_percentage"
 							class="tip-percentage preset-tip-percentage" value="10">
+						<label for="tip-percentage-10" class="tip-percentage-label">10%</label>
+					</div>
+					<div class="radio-wrapper">
 						<input type="radio" id="tip-percentage-15" name="tip_percentage"
 							class="tip-percentage preset-tip-percentage" value="15">
+						<label for="tip-percentage-15" class="tip-percentage-label">15%</label>
+					</div>
+					<div class="radio-wrapper">
 						<input type="radio" id="tip-percentage-25" name="tip_percentage"
 							class="tip-percentage preset-tip-percentage" value="25">
+						<label for="tip-percentage-25" class="tip-percentage-label">25%</label>
+					</div>
+					<div class="radio-wrapper">
 						<input type="radio" id="tip-percentage-50" name="tip_percentage"
 							class="tip-percentage preset-tip-percentage" value="50">
-						<div class="custom-tip-radio" data-display="Custom">
-							<input type="radio" id="tip-percentage-custom" name="tip_percentage" class="tip-percentage"
-								value="Custom">
-							<input type="number" id="custom-tip" name="custom_tip" aria-label="Custom tip percentage" min="0">
-						</div>
+						<label for="tip-percentage-50" class="tip-percentage-label">50%</label>
 					</div>
-				</div>
+					<div class="custom-tip-radio radio-wrapper" data-display="Custom">
+						<input type="radio" id="tip-percentage-custom" name="tip_percentage" class="tip-percentage">
+						<input type="number" id="custom-tip" name="custom_tip" aria-label="Custom tip percentage" min="0">
+					</div>
+				</fieldset>
+			</div>
 			</div>
 			<div class="form-section">
 				<label for="number-of-people" class="input-label">Number of People</label>
@@ -80,12 +93,12 @@
 					<div class="amount-display total-per-person">$0.00</div>
 				</div>
 			</div>
-			<button class="reset-button">Reset</button>
+			<button class="reset-button" disabled>Reset</button>
 		</section>
 	</main>
 	<footer class="attribution">
 		Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
-		Coded by <a href="#">Your Name Here</a>.
+		Coded by <a href="https://www.frontendmentor.io/profile/kkanit22">Karl Kanitsch</a>.
 	</footer>
 </body>
 

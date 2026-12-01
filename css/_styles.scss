@@ -10,120 +10,125 @@ main {
   background: variables.$white;
   border-radius: 1.5625rem 1.5625rem 0 0;
 
-	@media screen and (min-width: 600px) {
-		border-radius: 1.5625rem;
-	}
+  @media screen and (min-width: 600px) {
+    border-radius: 1.5625rem;
+  }
 
   form {
-    & .input-label {
+    & .input-label,
+    legend {
       @include mixins.label-typography;
     }
 
     & .input-wrapper {
       background: variables.$gray-50;
       border-radius: 0.3125rem;
-			position: relative;
+      position: relative;
 
-      &:hover, &:has(input:focus) {
+      &:hover,
+      &:has(input:focus) {
         box-shadow: inset 0 0 0 2px variables.$green-400;
       }
-			&:has(input.invalid) {
+      &:has(input.invalid) {
         box-shadow: inset 0 0 0 2px variables.$orange-400;
       }
-			&:has(input.invalid) .error-message {
+      &:has(input.invalid) .error-message {
         color: variables.$orange-400;
-				display: block;
+        display: block;
       }
 
-			& .error-message {
-				@include mixins.label-typography;
-				display: none;
-				position: absolute;
-				top: -1.5rem;
-				right: 0;
-			}
+      & .error-message {
+        @include mixins.label-typography;
+        display: none;
+        position: absolute;
+        top: -1.5rem;
+        right: 0;
+      }
 
       & input {
         @include mixins.field-typography;
         background: transparent;
         border: 0;
 
-				&.default {
-					opacity: 35%;
-				}
+        &.default {
+          opacity: 35%;
+        }
         &:focus {
           outline: none;
         }
-				&:hover {
-					cursor: pointer;
+        &:hover {
+          cursor: pointer;
+        }
+      }
+    }
+
+    & .tip-percentage-options {
+      border: 0;
+
+			& .radio-wrapper {
+				&:is(:hover, :focus, :focus-visible, :focus-within, :active) {
+					& .tip-percentage-label {
+						background: variables.$green-400;
+						color: variables.$green-900;
+						cursor: pointer;
+					}
 				}
+			}
+
+      & input[type="radio"] {
+        inset: 0;
+        opacity: 0;
       }
-    }
 
-    input[type="radio"] {
-      @include mixins.button-typography;
-      appearance: none;
-      background: variables.$green-900;
-      border-radius: 0.3125rem;
-      padding: 0 1rem;
-
-			&:checked {
-				background: variables.$green-400;
-				color: variables.$green-900;
-			}
-
-			&:hover {
-				background: variables.$green-200;
-				color: variables.$green-900;
-				cursor: pointer;
-			}
-
-      &.preset-tip-percentage::after {
-        content: attr(value) "%";
-      }
-    }
-    & .custom-tip-radio {
-      background: variables.$gray-50;
-      border-radius: 0.3125rem;
-
-			&:has(input[type="number"]:focus) {
-				box-shadow: inset 0 0 0 2px variables.$green-400;
-				outline: none;
-			}
-			&:has(input[type="number"].invalid) {
-				box-shadow: inset 0 0 0 2px variables.$orange-400;
-			}
-      &::after {
+      & .tip-percentage-label {
         @include mixins.button-typography;
-        background: transparent;
-        color: variables.$green-900;
-        content: attr(data-display);
+        background: variables.$green-900;
+        border-radius: 0.3125rem;
+        content: attr(value) "%";
         display: inline-block;
-        pointer-events: none;
-        position: absolute;
-        top: 0;
-        left: 0;
+        padding: 0 1rem;
         text-align: center;
         width: 100%;
         z-index: 2;
       }
+    }
+
+    & .custom-tip-radio {
+      background: variables.$gray-50;
+      border-radius: 0.3125rem;
+			position: relative;
+
+      &:has(input[type="number"]:focus) {
+        box-shadow: inset 0 0 0 2px variables.$green-400;
+        outline: none;
+      }
+      &:has(input[type="number"].invalid) {
+        box-shadow: inset 0 0 0 2px variables.$orange-400;
+      }
       & input[type="radio"] {
         appearance: none;
-				background: transparent;
+        background: transparent;
       }
       & input[type="number"] {
-        @include mixins.button-typography;
-				background: transparent;
+        background: transparent;
         border: none;
-        color: transparent;
+				color: transparent;
         outline: none;
         position: relative;
+				width: 100%;
+				height: 100%;
+				z-index: 1;
 
-        
-				&:hover {
-					cursor: pointer;
-				}
+        &:hover {
+          cursor: pointer;
+        }
       }
+			&::after {
+				@include mixins.button-typography;
+				background: transparent;
+				color: variables.$green-900;
+				text-align: center;
+			}
     }
   }
 
@@ -142,9 +147,9 @@ main {
     & .amount-display {
       @include mixins.result-typography-small;
 
-			@media screen and (min-width: 600px) {
-				@include mixins.result-typography-large;
-			}
+      @media screen and (min-width: 600px) {
+        @include mixins.result-typography-large;
+      }
     }
 
     & .reset-button {
@@ -154,16 +159,21 @@ main {
       border-radius: 0.3125rem;
       padding: 0.5rem 2rem;
 
-			&:hover, &:focus {
-				background: variables.$green-200;
-				cursor: pointer;
+      &:hover,
+      &:focus {
+        background: variables.$green-200;
+        cursor: pointer;
+      }
+			&:disabled {
+				background: variables.$green-750;
+				cursor: not-allowed;
 			}
     }
   }
 }
 
 .attribution {
-	font-family: serif;
+  font-family: serif;
   font-size: 0.6875rem;
   text-align: center;
 }

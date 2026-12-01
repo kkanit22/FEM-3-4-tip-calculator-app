@@ -37,7 +37,8 @@ main {
     border-radius: 1.5625rem;
   }
 }
-main form .input-label {
+main form .input-label,
+main form legend {
   color: #5E7A7D;
   font: var(--font-5);
 }
@@ -80,29 +81,34 @@ main form .input-wrapper input:focus {
 main form .input-wrapper input:hover {
   cursor: pointer;
 }
-main form input[type=radio] {
-  color: #FFFFFF;
-  font: var(--font-3);
-  appearance: none;
-  background: #00474B;
-  border-radius: 0.3125rem;
-  padding: 0 1rem;
+main form .tip-percentage-options {
+  border: 0;
 }
-main form input[type=radio]:checked {
+main form .tip-percentage-options .radio-wrapper:is(:hover, :focus, :focus-visible, :focus-within, :active) .tip-percentage-label {
   background: #26C2AE;
-  color: #00474B;
-}
-main form input[type=radio]:hover {
-  background: #9FE8DF;
   color: #00474B;
   cursor: pointer;
 }
-main form input[type=radio].preset-tip-percentage::after {
+main form .tip-percentage-options input[type=radio] {
+  inset: 0;
+  opacity: 0;
+}
+main form .tip-percentage-options .tip-percentage-label {
+  color: #FFFFFF;
+  font: var(--font-3);
+  background: #00474B;
+  border-radius: 0.3125rem;
   content: attr(value) "%";
+  display: inline-block;
+  padding: 0 1rem;
+  text-align: center;
+  width: 100%;
+  z-index: 2;
 }
 main form .custom-tip-radio {
   background: #F3F9FA;
   border-radius: 0.3125rem;
+  position: relative;
 }
 main form .custom-tip-radio:has(input[type=number]:focus) {
   box-shadow: inset 0 0 0 2px #26C2AE;
@@ -111,36 +117,29 @@ main form .custom-tip-radio:has(input[type=number]:focus) {
 main form .custom-tip-radio:has(input[type=number].invalid) {
   box-shadow: inset 0 0 0 2px #E17052;
 }
-main form .custom-tip-radio::after {
-  color: #FFFFFF;
-  font: var(--font-3);
-  background: transparent;
-  color: #00474B;
-  content: attr(data-display);
-  display: inline-block;
-  pointer-events: none;
-  position: absolute;
-  top: 0;
-  left: 0;
-  text-align: center;
-  width: 100%;
-  z-index: 2;
-}
 main form .custom-tip-radio input[type=radio] {
   appearance: none;
   background: transparent;
 }
 main form .custom-tip-radio input[type=number] {
-  color: #FFFFFF;
-  font: var(--font-3);
   background: transparent;
   border: none;
   color: transparent;
   outline: none;
   position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 }
 main form .custom-tip-radio input[type=number]:hover {
   cursor: pointer;
+}
+main form .custom-tip-radio::after {
+  color: #FFFFFF;
+  font: var(--font-3);
+  background: transparent;
+  color: #00474B;
+  text-align: center;
 }
 main .results {
   background: #00474B;
@@ -178,6 +177,10 @@ main .results .reset-button {
 main .results .reset-button:hover, main .results .reset-button:focus {
   background: #9FE8DF;
   cursor: pointer;
+}
+main .results .reset-button:disabled {
+  background: #0D686D;
+  cursor: not-allowed;
 }
 
 .attribution {
@@ -266,42 +269,40 @@ main form .input-wrapper img {
 main form .input-wrapper input {
   width: 100%;
 }
-main form .radio-array {
+main form .tip-percentage-options {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+  position: relative;
   width: 100%;
 }
-main form .radio-array input[type=radio] {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: calc((100% - 1rem) / 2);
-}
-@media screen and (min-width: 600px) {
-  main form .radio-array input[type=radio] {
-    width: calc((100% - 2rem) / 3);
-  }
-}
-main form .radio-array .custom-tip-radio {
+main form .tip-percentage-options .radio-wrapper {
   position: relative;
   width: calc((100% - 1rem) / 2);
 }
-@media screen and (min-width: 600px) {
-  main form .radio-array .custom-tip-radio {
+@media (min-width: 600px) {
+  main form .tip-percentage-options .radio-wrapper {
     width: calc((100% - 2rem) / 3);
   }
 }
-main form .radio-array .custom-tip-radio input[type=radio] {
+main form .tip-percentage-options .radio-wrapper input[type=radio] {
+  position: absolute;
+  width: 100%;
   height: 100%;
+}
+main form .tip-percentage-options .radio-wrapper .tip-percentage-label {
   width: 100%;
 }
-main form .radio-array .custom-tip-radio input[type=number] {
+main form .tip-percentage-options .custom-tip-radio::after {
+  content: attr(data-display);
+  display: inline-block;
+  pointer-events: none;
   position: absolute;
   top: 0;
-  text-align: center;
+  left: 0;
   width: 100%;
-  z-index: 1;
+  height: 100%;
+  z-index: 2;
 }
 main .results {
   display: flex;
@@ -329,6 +330,7 @@ main .results .calculated-results {
 main .results .result {
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 .attribution {

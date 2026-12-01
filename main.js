@@ -38,13 +38,13 @@ const stateReducer = (origState, action) => {
 	switch (action.type) {
 		case 'UPDATE_BILL':
 			return { ...origState,
-				bill: action.value,
+				bill: Number(action.value),
 				touched: { ...origState.touched, bill: true }
 			};
 		
 		case 'UPDATE_PEOPLE':
 			return { ...origState,
-				people: action.value,
+				people: Number(action.value),
 				touched: { ...origState.touched, people: true }
 			};
 
@@ -63,7 +63,7 @@ const stateReducer = (origState, action) => {
 		case 'SET_CUSTOM_TIP':
 			return { ...origState,
 				isCustomTip: true,
-				customTipValue: action.value,
+				customTipValue: Number(action.value),
 				tipPercent: Number(action.value) || 0,
 				touched: { ...origState.touched, customTip: true }
 			}
@@ -119,6 +119,7 @@ const getViewModel = (state) => {
     results: {
       tipText: `$${tipPerPerson.toFixed(2)}`,
       totalText: `$${totalPerPerson.toFixed(2)}`,
+			reset: state.touched.bill || state.touched.customTip || state.touched.people,
     },
   };
 }
@@ -147,6 +148,7 @@ const updateDOM = (viewModel) => {
 
 	dom.tipPerPerson.textContent = viewModel.results.tipText;
 	dom.totalPerPerson.textContent = viewModel.results.totalText;
+	viewModel.results.reset ? dom.resetButton.disabled = false : dom.resetButton.disabled = true;
 }
 
 // ------  Event Listeners and Actions  ------
@@ -166,9 +168,10 @@ dom.customTipNumber.addEventListener('focus', () => dispatch({ type: 'ENABLE_CUS
 
 dom.tipRadios.forEach((radio) => {
   radio.addEventListener('change', (e) => {
-    if (e.target === dom.customRadio) {
+    if (e.target === dom.customTipRadio) {
       dispatch({ type: 'ENABLE_CUSTOM_TIP' });
       dom.customTipNumber.focus();
+			console.log(document.activeElement)
     } else {
       dispatch({ type: 'SELECT_PRESET_TIP', value: e.target.value });
     }
