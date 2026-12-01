@@ -1,10 +1,11 @@
-// Calculation Functions
+// ------  Calculation Functions  ------
 const validators = {
 	bill: (value) => value !== '' && Number(value) > 0,
 	tip: (value) => value === '' || Number(value) >= 0,
 	people: (value) => value !== '' && Number(value) > 0,
 }
 
+// This function takes an object with bill, tip, and people properties, validates the inputs, and calculates the tip per person and total per person. It returns an object with the calculated values.
 const calculateTip = ({ bill, tip, people }) => {
 	const billAmount = Number(bill);
 	const tipPercentage = Number(tip);
@@ -19,11 +20,10 @@ const calculateTip = ({ bill, tip, people }) => {
 	const totalAmount = billAmount + (tipPerPerson * numPeople);
 	const totalPerPerson = Math.ceil((totalAmount * 100) / numPeople) / 100;
 
-	console.log(tipPerPerson, totalPerPerson);
 	return { tipPerPerson, totalPerPerson };
 }
 
-// State Mangement Functions
+// ------  State Mangement Functions  ------
 const initialState = {
   bill: '',
   people: '',
@@ -33,6 +33,7 @@ const initialState = {
   touched: { bill: false, people: false, customTip: false },
 };
 
+// This function takes the current state and an action, and returns a new state based on the action type and value.
 const stateReducer = (origState, action) => {
 	switch (action.type) {
 		case 'UPDATE_BILL':
@@ -75,7 +76,8 @@ const stateReducer = (origState, action) => {
 	}
 }
 
-// DOM Manipulation Functions
+// ------  DOM Manipulation Functions  ------
+// Gets all the DOM elements we need to manipulate and store them in a single object for easy access
 const dom = {
   tipRadios: document.querySelectorAll('.tip-percentage'),
   customTipDiv: document.querySelector('.custom-tip-radio'),
@@ -88,6 +90,7 @@ const dom = {
   totalPerPerson: document.querySelector('.total-per-person'),
 };
 
+// This function takes the current state and returns a view model that represents how the UI should look based on that state
 const getViewModel = (state) => {
 	const { tipPerPerson, totalPerPerson } = calculateTip({
     bill: state.bill,
@@ -120,6 +123,7 @@ const getViewModel = (state) => {
   };
 }
 
+// This function takes the view model and updates the DOM elements accordingly
 const updateDOM = (viewModel) => {
 	dom.billInput.value = viewModel.bill.value;
 	dom.billInput.classList.toggle('invalid', viewModel.bill.isInvalid);
@@ -145,9 +149,10 @@ const updateDOM = (viewModel) => {
 	dom.totalPerPerson.textContent = viewModel.results.totalText;
 }
 
-// Event Listeners and Actions
+// ------  Event Listeners and Actions  ------
 let currentState = initialState;
 
+// This function dispatches an action to the state reducer, updates the current state, generates a new view model, and updates the DOM accordingly.
 const dispatch = (action) => {
   currentState = stateReducer(currentState, action);
   const viewModel = getViewModel(currentState);
