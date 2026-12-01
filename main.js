@@ -1,3 +1,4 @@
+// Calculation Functions
 const validators = {
 	bill: (value) => value !== '' && Number(value) > 0,
 	tip: (value) => value === '' || Number(value) >= 0,
@@ -22,6 +23,7 @@ const calculateTip = ({ bill, tip, people }) => {
 	return { tipPerPerson, totalPerPerson };
 }
 
+// State Mangement Functions
 const initialState = {
   bill: '',
   people: '',
@@ -73,6 +75,7 @@ const stateReducer = (origState, action) => {
 	}
 }
 
+// DOM Manipulation Functions
 const dom = {
   tipRadios: document.querySelectorAll('.tip-percentage'),
   customTipDiv: document.querySelector('.custom-tip-radio'),
@@ -142,6 +145,7 @@ const updateDOM = (viewModel) => {
 	dom.totalPerPerson.textContent = viewModel.results.totalText;
 }
 
+// Event Listeners and Actions
 let currentState = initialState;
 
 const dispatch = (action) => {
