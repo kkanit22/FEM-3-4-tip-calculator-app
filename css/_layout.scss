@@ -6,6 +6,10 @@ body {
   min-height: 100vh;
   padding-top: 3.125rem;
   position: relative;
+
+	@media(min-width: 600px) {
+		padding-top: 0;
+	}
 }
 
 header > img {

@@ -202,6 +202,11 @@ body {
   padding-top: 3.125rem;
   position: relative;
 }
+@media (min-width: 600px) {
+  body {
+    padding-top: 0;
+  }
+}
 
 header > img {
   margin-bottom: 2.125rem;
